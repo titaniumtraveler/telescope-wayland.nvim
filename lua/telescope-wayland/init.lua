@@ -166,13 +166,14 @@ function M.find_protocols(paths)
   return vim
     .iter(paths)
     :map(function(path)
-      return vim.fs.find(function(name)
+      local p = vim.fs.find(function(name)
         return name:match(".*%.xml$")
       end, {
         type = "file",
         path = path,
         limit = math.huge,
       })
+      return p
     end)
     :flatten(1)
     :totable()
